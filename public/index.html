@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HelpDesk Mini</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;background:#0f172a;color:#e2e8f0;margin:0;padding:2rem}
+    .card{background:#0b1220;border:1px solid #1e293b;border-radius:12px;padding:16px;margin-bottom:16px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#111827;color:#e5e7eb}
+    button{padding:10px 14px;border-radius:8px;border:1px solid #334155;background:#1f2937;color:#e5e7eb;cursor:pointer}
+    .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .badge{padding:4px 8px;border-radius:999px;border:1px solid #334155}
+    .breach{color:#fca5a5}
+    details{background:#0f172a;border-radius:8px;padding:8px;margin-top:8px;border:1px solid #1e293b}
+  </style>
+</head>
+<body>
+  <h1>HelpDesk Mini</h1>
+  <div class="card">
+    <h3>Create Ticket</h3>
+    <div class="row">
+      <input id="title" placeholder="Title" />
+      <select id="priority">
+        <option value="low">low</option>
+        <option value="medium">medium</option>
+        <option value="high">high</option>
+      </select>
+      <input id="requester" placeholder="Requester" />
+    </div>
+    <textarea id="description" placeholder="Description" rows="3" style="margin-top:12px"></textarea>
+    <div class="row" style="margin-top:12px">
+      <input id="assignee" placeholder="Assignee (optional)" />
+      <input id="slaHours" type="number" placeholder="SLA Hours (default 24)" />
+      <button id="createBtn">Create</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tickets</h3>
+    <input id="search" placeholder="Search (title/desc/requester)" />
+    <div id="list" style="margin-top:12px"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
